@@ -424,4 +424,11 @@ export default {
       return json({ error: 'Server error' }, 500, env);
     }
   },
+
+  // Daily cron (see [triggers] in wrangler-webauthn.toml). Free Supabase projects pause
+  // after about a week without activity; clearing expired challenges keeps the database active.
+  async scheduled(event, env) {
+    const res = await supa(env).deleteWhere('webauthn_challenges', `expires_at=lt.${new Date().toISOString()}`);
+    if (!res.ok) throw new Error(`Keep-alive failed (${res.status})`);
+  },
 };

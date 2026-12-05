@@ -11,6 +11,10 @@ ALLOWED_ORIGIN = "https://forknight.app"
 # SUPABASE_URL = "https://cekgmugupbbmehpeoqnp.supabase.co"
 # SUPABASE_SERVICE_KEY = "<your service role key>"
 
+# Daily keep-alive so the free Supabase project doesn't pause (see scheduled() in the worker)
+[triggers]
+crons = ["0 15 * * *"]
+
 [[routes]]
 pattern = "forknight.app/auth/webauthn/*"
 zone_name = "forknight.app"
